@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   PackHaat Design Tokens & Typography
+   Edit colors and font families here (and mirror brand metadata in src/config/storeConfig.js)
+   ========================================================================== */
+@theme {
+  --color-forest: #153B32;
+  --color-forest-hover: #0F2D26;
+  --color-bg-warm: #FAF7F0;
+  --color-surface: #FFFFFF;
+  --color-kraft: #E8D7BD;
+  --color-kraft-subtle: #F2E8D6;
+  --color-terracotta: #A63F20;
+  --color-terracotta-hover: #8C3318;
+  --color-ink: #1F2925;
+  --color-muted: #56655F;
+  --color-border: #E2DACB;
+
+  --font-bangla: "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-bangla);
+    background-color: #FAF7F0;
+    color: #1F2925;
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF7F0;
+    color: #1F2925;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    color: #153B32;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+  }
+
+  /* Accessible visible keyboard focus */
+  :focus-visible {
+    outline: 2px solid #A63F20;
+    outline-offset: 2px;
+  }
+}
+
+.font-num {
+  font-family: "Inter", "Noto Sans Bengali", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar hiding for category nav on mobile while keeping scrollability */
+.nav-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nav-scroll::-webkit-scrollbar-thumb {
+  background: #D6CCB9;
+  border-radius: 9999px;
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="9" fill="#153B32"/>
+  <!-- Open parcel box mark forming a subtle P with flap + negative space -->
+  <!-- Left box spine / P vertical stem -->
+  <path d="M9.5 11.5L15 8.5V31.5L9.5 28.5V11.5Z" fill="#E8D7BD"/>
+  <!-- Upper open flap & P bowl -->
+  <path d="M15 8.5H24.5C28.9183 8.5 32.5 12.0817 32.5 16.5C32.5 20.9183 28.9183 24.5 24.5 24.5H15V8.5Z" fill="#FAF7F0"/>
+  <!-- Negative space inside open top / P counter -->
+  <path d="M18.5 12.2H24C26.3748 12.2 28.3 14.1252 28.3 16.5C28.3 18.8748 26.3748 20.8 24 20.8H18.5V12.2Z" fill="#153B32"/>
+  <!-- Subtle right lower box corner / open fold crease -->
+  <path d="M15 24.5L26 24.5L29.5 28.5L15 31.5V24.5Z" fill="#A63F20"/>
+</svg>
