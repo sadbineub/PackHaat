@@ -155,8 +155,9 @@ export default function ProductDetailPage() {
             </p>
           </div>
 
-          {/* Live Price & Stock */}
+          {/* Demo Price & Stock */}
           <div className="rounded-xl border border-[#E2DACB] bg-white p-4 sm:p-5 space-y-2">
+            <p className="text-xs text-[#56655F]">দাম ও স্টক ডেমো তথ্য।</p>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <span

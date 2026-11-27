@@ -93,10 +93,10 @@ export default function CheckoutPage() {
                 ডেমো অর্ডার কনফার্মেশন (Backend Pending)
               </span>
               <h1 className="text-2xl sm:text-3xl font-bold text-[#153B32]">
-                আপনার ডেমো অর্ডারটি গ্রহণ করা হয়েছে
+                ডেমো সারাংশ এই ব্রাউজারে সংরক্ষিত হয়েছে
               </h1>
               <p className="text-sm text-[#56655F]">
-                অর্ডার রেফারেন্স:{' '}
+                ডেমো রেফারেন্স:{' '}
                 <strong className="font-num text-[#153B32]">
                   {confirmedOrder.orderId}
                 </strong>
@@ -413,7 +413,7 @@ export default function CheckoutPage() {
             type="submit"
             className="w-full h-12 px-5 rounded-lg bg-[#A63F20] text-white text-base font-semibold hover:bg-[#8C3318] transition-colors cursor-pointer"
           >
-            ডেমো অর্ডার কনফার্ম করুন
+            ডেমো সারাংশ সংরক্ষণ করুন
           </button>
         </aside>
       </form>

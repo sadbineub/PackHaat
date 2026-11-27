@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Copy, Check, FileText, Upload, MessageCircle } from 'lucide-react';
 import { BULK_CONFIG, CONTACT_CONFIG } from '../config/storeConfig';
 
@@ -13,7 +13,9 @@ export default function BulkQuotePage() {
   const [artworkFile, setArtworkFile] = useState(null);
   const [artworkPreviewUrl, setArtworkPreviewUrl] = useState(null);
   const [errors, setErrors] = useState({});
-  const [submittedSummary, setSubmittedSummary] = useState('');
+  const [submission, setSubmission] = useState(null);
+  const submittedSummary = submission?.summary;
+  const summaryHeadingRef = useRef(null);
   const [copied, setCopied] = useState(false);
 
   // Clean up object URL on change or unmount
@@ -22,6 +24,14 @@ export default function BulkQuotePage() {
       if (artworkPreviewUrl) URL.revokeObjectURL(artworkPreviewUrl);
     };
   }, [artworkPreviewUrl]);
+
+  useEffect(() => {
+    const heading = summaryHeadingRef.current;
+    if (submission && heading) {
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    }
+  }, [submission]);
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
@@ -78,7 +88,7 @@ export default function BulkQuotePage() {
       `যোগাযোগ: ${contactName.trim()} (${contactPhone.trim()})`,
       `ন্যূনতম পরিমাণ ও লিড টাইম: ${BULK_CONFIG.defaultMoqNote}`,
     ];
-    setSubmittedSummary(lines.join('\n'));
+    setSubmission({ summary: lines.join('\n') });
     setCopied(false);
   };
 
@@ -98,16 +108,12 @@ export default function BulkQuotePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <div className="max-w-3xl mb-8">
-        <p className="text-sm font-semibold uppercase tracking-wider text-[#A63F20] mb-1.5">
-          বাল্ক ও কাস্টম প্রিন্ট কোটেশন
-        </p>
+      <div className="max-w-3xl mb-6 sm:mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold text-[#153B32] leading-[1.35]">
-          ব্র্যান্ডেড বক্স, প্রিন্টেড পলি ব্যাগ ও লোগো স্টিকারের কোটেশন নিন
+          কাস্টম প্যাকেজিংয়ের কোটেশন নিন
         </h1>
         <p className="mt-2 text-base text-[#56655F] leading-relaxed">
-          বড় ভলিউমের অর্ডার বা কাস্টম প্রিন্টিংয়ের ক্ষেত্রে পণ্যের মাপ, প্রিন্টের রঙ ও সংখ্যা অনুযায়ী মূল্য নির্ধারিত হয়। ন্যূনতম পরিমাণ ও লিড টাইম:{' '}
-          <strong className="text-[#153B32]">{BULK_CONFIG.defaultMoqNote}</strong>।
+          ব্র্যান্ডেড বক্স, প্রিন্টেড পলি ব্যাগ বা লোগো স্টিকারের জন্য আপনার চাহিদা জানান।
         </p>
       </div>
 
@@ -118,6 +124,7 @@ export default function BulkQuotePage() {
           noValidate
           className="lg:col-span-7 rounded-2xl border border-[#E2DACB] bg-white p-5 sm:p-7 space-y-5"
         >
+          <h2 className="text-lg font-bold text-[#153B32]">পণ্যের বিবরণ</h2>
           <div>
             <label
               htmlFor="bulk-product-type"
@@ -222,7 +229,7 @@ export default function BulkQuotePage() {
               htmlFor="bulk-artwork"
               className="block text-sm font-semibold text-[#153B32] mb-1.5"
             >
-              লোগো বা ডিজাইন আর্টওয়ার্ক (ঐচ্ছিক — PNG, JPG বা PDF)
+              লোগো বা ডিজাইন যোগ করুন (ঐচ্ছিক)
             </label>
             <div className="rounded-xl border border-dashed border-[#C7BDA9] bg-[#FAF7F0]/60 p-4">
               <div className="flex flex-wrap items-center gap-3">
@@ -241,7 +248,7 @@ export default function BulkQuotePage() {
                   className="sr-only"
                 />
                 <span className="text-xs text-[#56655F]">
-                  ফাইলটি কেবল আপনার ব্রাউজারে প্রিভিউ হিসেবে দেখাবে (সার্ভারে আপলোড হয় না)।
+                  PNG, JPG বা PDF। ছবির প্রিভিউ এখানেই দেখা যাবে।
                 </span>
               </div>
 
@@ -269,6 +276,26 @@ export default function BulkQuotePage() {
             </div>
           </div>
 
+          <div>
+            <label
+              htmlFor="bulk-notes"
+              className="block text-sm font-semibold text-[#153B32] mb-1.5"
+            >
+              অতিরিক্ত তথ্য (ঐচ্ছিক)
+            </label>
+            <textarea
+              id="bulk-notes"
+              rows={3}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="রঙ, পুরুত্ব (GSM/মাইক্রন) বা ডেলিভারি জেলার তথ্য লিখতে পারেন"
+              className="w-full rounded-lg border border-[#D8CFBE] p-3.5 text-sm text-[#1F2925] focus:border-[#153B32] focus:outline-none"
+            />
+          </div>
+
+          <h2 className="border-t border-[#E2DACB] pt-5 text-lg font-bold text-[#153B32]">
+            যোগাযোগের তথ্য
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
@@ -317,28 +344,11 @@ export default function BulkQuotePage() {
             </div>
           </div>
 
-          <div>
-            <label
-              htmlFor="bulk-notes"
-              className="block text-sm font-semibold text-[#153B32] mb-1.5"
-            >
-              অতিরিক্ত তথ্য (ঐচ্ছিক)
-            </label>
-            <textarea
-              id="bulk-notes"
-              rows={3}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="রঙ, পুরুত্ব (GSM/মাইক্রন) বা ডেলিভারি জেলার তথ্য লিখতে পারেন"
-              className="w-full rounded-lg border border-[#D8CFBE] p-3.5 text-sm text-[#1F2925] focus:border-[#153B32] focus:outline-none"
-            />
-          </div>
-
           <button
             type="submit"
             className="w-full h-12 px-6 rounded-lg bg-[#A63F20] text-white text-base font-semibold hover:bg-[#8C3318] transition-colors cursor-pointer"
           >
-            কোটেশন সারাংশ তৈরি করুন
+            সারাংশ দেখুন
           </button>
         </form>
 
@@ -347,14 +357,11 @@ export default function BulkQuotePage() {
           {submittedSummary ? (
             <div className="rounded-2xl border-2 border-[#153B32] bg-white p-5 sm:p-6 space-y-4">
               <div className="space-y-1">
-                <span className="inline-block rounded bg-[#E8D7BD] px-2.5 py-0.5 text-xs font-bold text-[#153B32]">
-                  ডেমো কোটেশন প্রস্তুত
-                </span>
-                <h2 className="text-xl font-bold text-[#153B32]">
-                  কোটেশন অনুরোধের সারাংশ
+                <h2 ref={summaryHeadingRef} tabIndex={-1} className="scroll-mt-32 text-xl font-bold text-[#153B32]">
+                  আপনার অনুরোধের সারাংশ
                 </h2>
                 <p className="text-xs text-[#56655F]">
-                  নিচের টেক্সট কপি করে ইমেইল বা মেসেজে পাঠাতে পারেন।
+                  সারাংশটি এখনো পাঠানো হয়নি। নিচের টেক্সট কপি করে ইমেইল বা মেসেজে পাঠাতে পারেন।
                 </p>
               </div>
 

@@ -233,6 +233,7 @@ export default function ShopPage() {
             ? activeCategoryObj.description
             : 'কুরিয়ার পলি ব্যাগ, ক্রাফট মেইলার বক্স, কার্টন, বাবল র‍্যাপ, টেপ, লেবেল ও রেডিমেড কিট।'}
         </p>
+        <p className="mt-1.5 text-sm text-[#56655F]">ডেমো ক্যাটালগ। দাম ও স্টক নমুনা হিসেবে দেখানো হচ্ছে।</p>
       </div>
 
       {/* Top Toolbar: Search + Mobile Filter Trigger + Sort */}
